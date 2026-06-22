@@ -1,0 +1,17 @@
+services:
+  - type: worker
+    name: asad-test-signal-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: CHAT_ID
+        sync: false
+      - key: INTERVAL_SECONDS
+        value: "300"
+      - key: TIMEFRAME
+        value: "1m"
+      - key: PERIOD
+        value: "1d"
